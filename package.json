@@ -1,6 +1,6 @@
 {
   "name": "geopolis-arbolado",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Catastro de Arbolado Urbano - plataforma de captura y gestion (Geopolis Consultores)",
   "main": "server/server.js",

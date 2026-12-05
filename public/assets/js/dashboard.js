@@ -13,10 +13,15 @@ function iconoEstado(estado) {
 
 function initMapa() {
   mapa = L.map('map').setView([-33.45, -70.65], 12);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; OpenStreetMap &copy; CARTO',
-    maxZoom: 20,
+  // Mapa base oscuro de Esri: no pide API key (CARTO ahora la exige y muestra
+  // "API KEY REQUIRED" en cada tesela). Esri sirve hasta el zoom 16; Leaflet escala desde ahí.
+  const esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas';
+  const opciones = { maxZoom: 20, maxNativeZoom: 16 };
+  L.tileLayer(`${esri}/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}`, {
+    ...opciones,
+    attribution: 'Esri, HERE, Garmin, &copy; OpenStreetMap contributors',
   }).addTo(mapa);
+  L.tileLayer(`${esri}/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}`, opciones).addTo(mapa);
   capaMarcadores = L.layerGroup().addTo(mapa);
 }
 
