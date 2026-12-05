@@ -152,6 +152,7 @@ async function init() {
       fetch('/api/enums'),
     ]);
     arboles = await resArboles.json();
+    document.getElementById('avisoDemo').hidden = !arboles.some((a) => a.censador === 'Demo');
     poblarSelects(await resEnums.json());
     aplicarFiltros();
   } catch (err) {

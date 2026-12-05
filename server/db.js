@@ -121,6 +121,35 @@ function actualizarArbol(id, datos) {
   return obtenerArbol(id);
 }
 
+/**
+ * Datos de demostración: si la base está vacía, carga los árboles ficticios de
+ * public/data/arboles-demo.json (ver scripts/generar-demo.js). Render borra la base en cada
+ * despliegue, así la demo nunca queda vacía. Se desactiva con DEMO_SEED=false.
+ * Devuelve cuántos árboles cargó.
+ */
+function sembrarDemo() {
+  if (process.env.DEMO_SEED === 'false') return 0;
+  if (db.prepare('SELECT COUNT(*) AS n FROM arboles').get().n > 0) return 0;
+  const ruta = path.join(__dirname, '..', 'public', 'data', 'arboles-demo.json');
+  if (!fs.existsSync(ruta)) return 0;
+  const arboles = JSON.parse(fs.readFileSync(ruta, 'utf8'));
+  const columnas = [...CAMPOS_EDITABLES, 'censador', 'created_at', 'updated_at'];
+  const stmt = db.prepare(
+    `INSERT INTO arboles (${columnas.join(', ')}) VALUES (${columnas.map(() => '?').join(', ')})`
+  );
+  db.exec('BEGIN');
+  try {
+    for (const a of arboles) {
+      stmt.run(...columnas.map((c) => (c === 'updated_at' ? a.created_at : a[c] ?? null)));
+    }
+    db.exec('COMMIT');
+  } catch (err) {
+    db.exec('ROLLBACK');
+    throw err;
+  }
+  return arboles.length;
+}
+
 function eliminarArbol(id) {
   const actual = obtenerArbol(id);
   if (!actual) return null;
@@ -135,4 +164,5 @@ module.exports = {
   crearArbol,
   actualizarArbol,
   eliminarArbol,
+  sembrarDemo,
 };

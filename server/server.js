@@ -177,6 +177,9 @@ app.get('/api/enums', (req, res) => {
   res.json(db.ENUMS);
 });
 
+const sembrados = db.sembrarDemo();
+if (sembrados > 0) console.log(`Base vacía: se cargaron ${sembrados} árboles de demostración`);
+
 app.listen(PORT, () => {
   console.log(`Geopolis Arbolado escuchando en http://localhost:${PORT}`);
 });

@@ -115,3 +115,37 @@ tr:last-child td{border-bottom:none}
 footer{border-top:1px solid var(--border);padding:2rem;text-align:center;color:var(--muted);font-size:.78rem;margin-top:3rem}
 footer a{color:var(--muted)}
 footer a:hover{color:var(--cyan)}
+
+/* ── Geoanálisis ── */
+.aviso-demo{display:flex;gap:.8rem;align-items:flex-start;background:var(--amber-dim);border:1px solid rgba(240,168,58,.35);border-radius:var(--r);padding:.85rem 1.1rem;font-size:.82rem;margin-bottom:1.4rem}
+.aviso-demo i{color:var(--amber);margin-top:.2rem}
+.aviso-demo strong{color:var(--amber)}
+.aviso-demo[hidden]{display:none}
+.pestanas{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.pestanas button{display:inline-flex;align-items:center;gap:.5rem;background:var(--bg3);color:var(--muted);border:1px solid var(--border);border-radius:8px;padding:.6rem 1rem;font:500 .82rem 'Inter',sans-serif;cursor:pointer;transition:all .2s}
+.pestanas button:hover{color:var(--text);border-color:rgba(86,191,86,.4)}
+.pestanas button[aria-selected="true"]{background:var(--cyan-dim);color:var(--cyan);border-color:rgba(86,191,86,.45)}
+.pestanas button:focus-visible,.panel-analisis select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.panel-analisis{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.4rem;max-height:620px;overflow-y:auto}
+.panel-analisis .stats-row{gap:.6rem;margin-bottom:.8rem}
+.panel-analisis .stat-mini{padding:.75rem .9rem;min-width:110px}
+.panel-analisis .stat-mini .num{font-size:1.25rem}
+.control{display:flex;align-items:center;gap:.7rem;margin-bottom:1rem;font-size:.8rem;color:var(--muted)}
+.control select{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:.45rem .7rem;color:var(--text);font-size:.82rem}
+.interpretacion{font-size:.86rem;margin:.4rem 0 1rem}
+.interpretacion strong{color:var(--cyan)}
+.metodo{border-top:1px solid var(--border);padding-top:.8rem;font-size:.8rem;color:var(--muted)}
+.metodo summary{cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--cyan)}
+.metodo p,.metodo ul{margin-top:.6rem}
+.metodo ul{padding-left:1.1rem}
+.formula{font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--text);background:var(--bg3);border-radius:6px;padding:.45rem .7rem;overflow-x:auto;white-space:nowrap}
+.nota{font-size:.75rem;color:var(--muted);margin-top:.8rem}
+.leyenda{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.1rem;font-size:.76rem;color:var(--muted);margin-top:.7rem}
+.leyenda > span{display:inline-flex;align-items:center;gap:.4rem}
+.rampa{width:180px;height:10px;border-radius:5px}
+.rampa-ejes{display:flex;justify-content:space-between;width:180px;font-family:'JetBrains Mono',monospace;font-size:.7rem}
+.punto-leyenda{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:.45rem;vertical-align:middle;border:1px solid #050d1a}
+.linea-leyenda{display:inline-block;width:18px;height:2px;background:#56bf56;vertical-align:middle}
+.tabla-equidad{margin-top:1.4rem}
+.tabla-equidad[hidden]{display:none}
+.tabla-equidad td:not(:first-child),.tabla-equidad th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
