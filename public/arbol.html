@@ -76,6 +76,7 @@ async function cargar() {
                 <div style="margin-top:1rem;display:flex;gap:.6rem;flex-wrap:wrap">
                     <span class="badge ${a.estado_fitosanitario === 'No sano' ? 'no-sano' : 'sano'}"><span class="badge-dot"></span>${a.estado_fitosanitario || 'Sin evaluar'}</span>
                     <span class="badge ${a.ia_estado === 'procesado' ? 'ia-procesado' : 'ia-pendiente'}"><span class="badge-dot"></span>Análisis IA: ${a.ia_estado}</span>
+                    ${a.censador === 'Demo' ? `<span class="badge ia-pendiente" title="Árbol ficticio de demostración"><span class="badge-dot"></span>Dato de demostración</span>` : ''}
                 </div>
             </div>
             <div>

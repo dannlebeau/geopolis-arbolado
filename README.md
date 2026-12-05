@@ -9,7 +9,29 @@ Plataforma de captura y gestión para el servicio de Catastro de Arbolado Urbano
 - **Mapa público** (`index.html`): catastro visible por cualquiera, sin login. Mapa Leaflet + lista filtrable + exportación CSV.
 - **Ficha por árbol** (`arbol.html?id=`): detalle público de cada ejemplar (equivalente a "Arbotag Vecino").
 - **Captura en terreno** (`captura.html`): formulario para el equipo, protegido por sesión. Se registran los datos a mano (especie, altura, DAP, diagnóstico) y se sube la fotografía.
+- **Geoanálisis** (`analisis.html`): densidad kernel, vecino más cercano (Clark-Evans), hotspots con Moran global y LISA, y equidad por unidad vecinal (árboles por 1.000 habitantes, cobertura a 30 m y Gini). Técnicas del curso *Geointeligencia y Analítica Espacial para Ciudades Latinoamericanas* (Universidad Complutense de Madrid, 2026). Ver [Geoanálisis](#geoanálisis).
 - **Login de equipo** (`login.html`): un solo token compartido (`TEAM_TOKEN`) para censadores/administradores.
+
+## Datos de demostración
+
+Si la base está vacía al iniciar, el servidor carga **400 árboles ficticios** en Providencia (`public/data/arboles-demo.json`). Como Render borra la base en cada despliegue, la demo nunca queda vacía. Se marcan con `censador = "Demo"` y la interfaz lo avisa. Para desactivarlo: `DEMO_SEED=false`.
+
+- Los árboles están sobre las veredas de calles reales de OpenStreetMap, con especies frecuentes del arbolado de Santiago y atributos verosímiles. El mal estado se concentra a propósito en un sector, para que el análisis de hotspots tenga algo que encontrar.
+- Las **unidades vecinales son de demostración**: OSM no tiene las oficiales, así que son celdas de Voronoi recortadas al límite comunal (`public/data/providencia-uv.geojson`). Su población es ficticia, proporcional al área, y suma la del Censo 2017 (142.079).
+- Para regenerarlos (necesita internet; semilla fija): `npm run generar-demo`.
+
+## Geoanálisis
+
+Los cálculos están en `public/assets/js/geoanalisis.js`: funciones puras, sin dependencias, que corren en el navegador y en Node. Usan una proyección equirectangular local en metros.
+
+| Análisis | Qué responde | Método |
+|---|---|---|
+| Densidad kernel | Dónde se concentra el arbolado y dónde falta | Kernel cuártico en grilla de 25 m, radio configurable |
+| Vecino más cercano | Si el arbolado está agrupado, al azar o disperso | Índice R de Clark-Evans con z y p (sin corrección de borde) |
+| Hotspots | Dónde se agrupan los árboles no sanos (o los de mayor DAP o altura) | Moran global y LISA con 8 vecinos más cercanos y permutaciones (999 y 499) |
+| Equidad por UV | Qué unidades vecinales tienen menos árboles por habitante | Árboles por 1.000 hab. y por ha, % no sano, cobertura a 30 m y Gini |
+
+Solo entran los árboles dentro del límite de Providencia. Pruebas con casos de resultado conocido: `npm test`.
 
 ## Sobre el análisis con IA
 
@@ -21,6 +43,7 @@ El pipeline de visión computacional (`Arbocensus_expert_system`: SAM + Depth An
 cp .env.example .env   # editar TEAM_TOKEN
 npm install
 npm start               # http://localhost:4100
+npm test                # pruebas del geoanálisis
 ```
 
 ## Stack
